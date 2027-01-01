@@ -142,7 +142,10 @@ void AccessGrantResponder(
 		float RSSI, float timingError,
 		int TN)	// The TN the RACH arrived on.  Only non-0 if there are multiple beacon timeslots.
 {
-	gReports.incr("OpenBTS.GSM.RR.RACH.TA.All",(int)(timingError));
+	int taStat = (int)(timingError + 0.5F);
+	if (taStat < 0) taStat = 0;
+	if (taStat > 62) taStat = 62;
+	gReports.incr("OpenBTS.GSM.RR.RACH.TA.All", taStat);
 	gReports.incr("OpenBTS.GSM.RR.RACH.RA.All",RA);
 
 	// Are we holding off new allocations?
